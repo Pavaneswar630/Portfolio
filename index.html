@@ -172,7 +172,7 @@
   #skills-body::-webkit-scrollbar-thumb { background: var(--kali-border); }
   .skill-section { margin-bottom: 24px; }
   .skill-section h3 { font-family: var(--font-ui); font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--kali-blue); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid rgba(54,123,240,0.2); }
-  .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; }
   .skill-tag {
     background: rgba(54,123,240,0.08); border: 1px solid rgba(54,123,240,0.25);
     border-radius: 4px; padding: 7px 10px; font-size: 11px; color: #a0b4d0;
@@ -180,25 +180,10 @@
   }
   .skill-tag:hover { background: rgba(54,123,240,0.18); border-color: var(--kali-blue); color: white; }
   .skill-tag .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-  .dot-python { background: #3776ab; }
-  .dot-cpp { background: #00599c; }
-  .dot-java { background: #f89820; }
-  .dot-sql { background: #336791; }
-  .dot-llm { background: #ff6b6b; }
-  .dot-api { background: var(--kali-green); }
-  .dot-ops { background: #2496ed; }
-  .dot-other { background: var(--kali-cyan); }
-  .skill-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .skill-bar-label { width: 155px; font-size: 11px; color: var(--text-dim); flex-shrink: 0; }
-  .skill-bar-track { flex: 1; height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
-  .skill-bar-fill { height: 100%; border-radius: 3px; animation: fillBar 1.5s ease-out forwards; transform-origin: left; }
-  @keyframes fillBar { from { width: 0 } }
-  .bar-llm { background: linear-gradient(90deg, #ff6b6b, #ff4081); }
-  .bar-python { background: linear-gradient(90deg, #3776ab, #4fc3f7); }
-  .bar-api { background: linear-gradient(90deg, var(--kali-green), #00e676); }
-  .bar-ml { background: linear-gradient(90deg, #9b59b6, #00d4ff); }
-  .bar-ops { background: linear-gradient(90deg, #2496ed, #00d4ff); }
-  .bar-cpp { background: linear-gradient(90deg, #f89820, #ffd700); }
+  .dot-core { background: #3776ab; }
+  .dot-genai { background: #ff6b6b; }
+  .dot-ops { background: var(--kali-green); }
+  .dot-data { background: var(--kali-cyan); }
 
   #win-projects { top: 80px; left: 250px; width: 660px; height: 520px; }
   #projects-body { flex: 1; overflow-y: auto; padding: 20px; }
@@ -213,8 +198,8 @@
   .project-card h3 { font-family: var(--font-ui); font-size: 16px; color: var(--kali-cyan); margin-bottom: 4px; }
   .project-card .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
   .proj-tag { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.25); color: var(--kali-cyan); font-size: 10px; padding: 2px 7px; border-radius: 3px; }
-  .project-card p { font-size: 12px; color: var(--text-dim); line-height: 1.7; }
-  .project-stats { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+  .project-card p { font-size: 12px; color: var(--text-dim); line-height: 1.7; margin-bottom: 8px; }
+  .project-stats { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
   .pstat { font-size: 11px; color: var(--kali-green); }
   .pstat span { color: var(--text-dim); }
 
@@ -260,7 +245,7 @@
   #mail-send { background: var(--kali-blue); border: none; color: white; font-family: var(--font-ui); font-size: 14px; font-weight: 600; padding: 10px; border-radius: 5px; cursor: pointer; letter-spacing: 1px; transition: all .2s; }
   #mail-send:hover { background: #4a8ef5; box-shadow: 0 0 20px rgba(54,123,240,0.4); }
 
-  #win-certs { top: 90px; left: 220px; width: 500px; height: 380px; }
+  #win-certs { top: 90px; left: 220px; width: 520px; height: 400px; }
   #certs-body { flex: 1; overflow-y: auto; padding: 20px; }
   .cert-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px; background: rgba(54,123,240,0.05); border: 1px solid rgba(54,123,240,0.15); border-radius: 6px; margin-bottom: 10px; transition: all .2s; }
   .cert-item:hover { background: rgba(54,123,240,0.1); border-color: rgba(54,123,240,0.35); }
@@ -398,7 +383,7 @@
   <div class="titlebar" id="th-skills">
     <div class="titlebar-title">
       <svg viewBox="0 0 24 24" fill="#f7df1e" width="13" height="13"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
-      AI / ML & Backend Arsenal — pavaneshwar@skills
+      Skills Matrix — pavaneshwar@skills
     </div>
     <div class="win-controls">
       <div class="wc min" onclick="minimizeWindow('win-skills')"></div>
@@ -408,51 +393,50 @@
   </div>
   <div id="skills-body">
     <div class="skill-section">
-      <h3>Core Capabilities</h3>
-      <div class="skill-bar-row"><div class="skill-bar-label">Python & FastAPI</div><div class="skill-bar-track"><div class="skill-bar-fill bar-python" style="width:90%"></div></div><span style="font-size:11px;color:var(--kali-cyan);margin-left:6px">90%</span></div>
-      <div class="skill-bar-row"><div class="skill-bar-label">LLM APIs & RAG</div><div class="skill-bar-track"><div class="skill-bar-fill bar-llm" style="width:88%"></div></div><span style="font-size:11px;color:#ff6b6b;margin-left:6px">88%</span></div>
-      <div class="skill-bar-row"><div class="skill-bar-label">AI Agents & Automation</div><div class="skill-bar-track"><div class="skill-bar-fill bar-api" style="width:85%"></div></div><span style="font-size:11px;color:var(--kali-green);margin-left:6px">85%</span></div>
-      <div class="skill-bar-row"><div class="skill-bar-label">ML & Model Serving</div><div class="skill-bar-track"><div class="skill-bar-fill bar-ml" style="width:82%"></div></div><span style="font-size:11px;color:#00d4ff;margin-left:6px">82%</span></div>
-      <div class="skill-bar-row"><div class="skill-bar-label">Docker & MLflow / CI-CD</div><div class="skill-bar-track"><div class="skill-bar-fill bar-ops" style="width:78%"></div></div><span style="font-size:11px;color:#2496ed;margin-left:6px">78%</span></div>
-      <div class="skill-bar-row"><div class="skill-bar-label">C++ / Java / SQL</div><div class="skill-bar-track"><div class="skill-bar-fill bar-cpp" style="width:80%"></div></div><span style="font-size:11px;color:var(--kali-yellow);margin-left:6px">80%</span></div>
-    </div>
-    <div class="skill-section">
-      <h3>LLM, RAG & Agentic AI</h3>
+      <h3>Languages &amp; Core</h3>
       <div class="skill-grid">
-        <div class="skill-tag"><div class="dot dot-llm"></div>OpenAI APIs</div>
-        <div class="skill-tag"><div class="dot dot-llm"></div>Claude APIs</div>
-        <div class="skill-tag"><div class="dot dot-llm"></div>Gemini APIs</div>
-        <div class="skill-tag"><div class="dot dot-llm"></div>Quantized LLMs (llama.cpp)</div>
-        <div class="skill-tag"><div class="dot dot-llm"></div>RAG Pipelines</div>
-        <div class="skill-tag"><div class="dot dot-llm"></div>AI Agents & Workflows</div>
-        <div class="skill-tag"><div class="dot dot-llm"></div>Speech-to-Text AI</div>
-        <div class="skill-tag"><div class="dot dot-llm"></div>Prompt & Tool Routing</div>
+        <div class="skill-tag"><div class="dot dot-core"></div>Python</div>
+        <div class="skill-tag"><div class="dot dot-core"></div>C++</div>
+        <div class="skill-tag"><div class="dot dot-core"></div>SQL</div>
+        <div class="skill-tag"><div class="dot dot-core"></div>PySpark</div>
+        <div class="skill-tag"><div class="dot dot-core"></div>Git</div>
+        <div class="skill-tag"><div class="dot dot-core"></div>Multi-threading</div>
+        <div class="skill-tag"><div class="dot dot-core"></div>Linux</div>
       </div>
     </div>
     <div class="skill-section">
-      <h3>Machine Learning & Data</h3>
+      <h3>Deep Learning &amp; GenAI</h3>
       <div class="skill-grid">
-        <div class="skill-tag"><div class="dot dot-other"></div>XGBoost</div>
-        <div class="skill-tag"><div class="dot dot-other"></div>LightGBM</div>
-        <div class="skill-tag"><div class="dot dot-other"></div>SHAP Explainability</div>
-        <div class="skill-tag"><div class="dot dot-other"></div>Anomaly Detection</div>
-        <div class="skill-tag"><div class="dot dot-other"></div>ETL & Data Pipelines</div>
-        <div class="skill-tag"><div class="dot dot-other"></div>MLflow Tracking</div>
-        <div class="skill-tag"><div class="dot dot-sql"></div>SQL & Databases</div>
-        <div class="skill-tag"><div class="dot dot-other"></div>Telemetry & Metrics</div>
+        <div class="skill-tag"><div class="dot dot-genai"></div>PyTorch</div>
+        <div class="skill-tag"><div class="dot dot-genai"></div>Hugging Face</div>
+        <div class="skill-tag"><div class="dot dot-genai"></div>Transformers</div>
+        <div class="skill-tag"><div class="dot dot-genai"></div>PEFT &amp; LoRA</div>
+        <div class="skill-tag"><div class="dot dot-genai"></div>llama.cpp</div>
+        <div class="skill-tag"><div class="dot dot-genai"></div>GGUF Quantization</div>
+        <div class="skill-tag"><div class="dot dot-genai"></div>RAG</div>
+        <div class="skill-tag"><div class="dot dot-genai"></div>FAISS</div>
       </div>
     </div>
     <div class="skill-section">
-      <h3>Languages & Backend Systems</h3>
+      <h3>Backend &amp; MLOps</h3>
       <div class="skill-grid">
-        <div class="skill-tag"><div class="dot dot-python"></div>Python</div>
-        <div class="skill-tag"><div class="dot dot-api"></div>FastAPI & Async REST</div>
-        <div class="skill-tag"><div class="dot dot-cpp"></div>C++</div>
-        <div class="skill-tag"><div class="dot dot-java"></div>Java</div>
+        <div class="skill-tag"><div class="dot dot-ops"></div>FastAPI</div>
+        <div class="skill-tag"><div class="dot dot-ops"></div>WebSockets</div>
+        <div class="skill-tag"><div class="dot dot-ops"></div>REST APIs</div>
         <div class="skill-tag"><div class="dot dot-ops"></div>Docker</div>
-        <div class="skill-tag"><div class="dot dot-ops"></div>GitHub Actions CI/CD</div>
-        <div class="skill-tag"><div class="dot dot-ops"></div>Cloud & Microservices</div>
-        <div class="skill-tag"><div class="dot dot-other"></div>DSA & System Design</div>
+        <div class="skill-tag"><div class="dot dot-ops"></div>Py-Spy</div>
+        <div class="skill-tag"><div class="dot dot-ops"></div>Locust</div>
+        <div class="skill-tag"><div class="dot dot-ops"></div>MLflow</div>
+      </div>
+    </div>
+    <div class="skill-section">
+      <h3>Data &amp; Computer Vision</h3>
+      <div class="skill-grid">
+        <div class="skill-tag"><div class="dot dot-data"></div>NumPy</div>
+        <div class="skill-tag"><div class="dot dot-data"></div>Pandas</div>
+        <div class="skill-tag"><div class="dot dot-data"></div>Scikit-Learn</div>
+        <div class="skill-tag"><div class="dot dot-data"></div>OpenCV</div>
+        <div class="skill-tag"><div class="dot dot-data"></div>Feature Engineering</div>
       </div>
     </div>
   </div>
@@ -472,51 +456,28 @@
   </div>
   <div id="projects-body">
     <div class="project-card">
-      <h3>Interview Copilot — Local & API Desktop AI Assistant</h3>
+      <h3>Interview Copilot — Low-Latency Desktop AI Assistant</h3>
       <div class="proj-tags">
-        <span class="proj-tag">Python</span><span class="proj-tag">FastAPI</span><span class="proj-tag">C++</span><span class="proj-tag">llama.cpp</span><span class="proj-tag">Quantized LLMs</span>
+        <span class="proj-tag">C++</span><span class="proj-tag">Electron</span><span class="proj-tag">Hugging Face</span><span class="proj-tag">PyTorch</span><span class="proj-tag">FastAPI</span><span class="proj-tag">Docker</span><span class="proj-tag">llama.cpp</span>
       </div>
-      <p>Desktop AI assistant pairing a FastAPI service layer and C++ inference hooks with quantized Llama models via llama.cpp for low-latency local execution and structured assistance.</p>
+      <p>Quantized Llama-3-8B-Instruct (LoRA r=16) to GGUF Q4_K_M (4.9GB weights), offloading 28/32 layers to GPU with 8-bit KV-cache (~0.3GB at 2K context) to hold total VRAM at 5.4GB on a 6GB RTX 3060 Laptop GPU while keeping 4 layers on CPU.</p>
+      <p>Containerized a local FastAPI inference worker in Docker using llama.cpp C++ bindings, streaming outputs over WebSockets, paired with a C++ and Electron interface streaming continuous audio buffers to local backend endpoints.</p>
       <div class="project-stats">
-        <div class="pstat">Local + Cloud <span>hybrid inference</span></div>
-        <div class="pstat">Quantized <span>Llama runtime</span></div>
-        <div class="pstat">FastAPI + C++ <span>backend bridge</span></div>
+        <div class="pstat">22-26 tok/s <span>streaming</span></div>
+        <div class="pstat">&lt;500ms TTFT <span>at 512 ctx</span></div>
+        <div class="pstat">5.4GB / 6GB <span>VRAM budget</span></div>
       </div>
     </div>
     <div class="project-card">
-      <h3>Presentation AI — Multimodal Speaking Coach</h3>
+      <h3>Presentation AI — Real-Time Speech &amp; Body Language Coach</h3>
       <div class="proj-tags">
-        <span class="proj-tag">LLMs</span><span class="proj-tag">RAG</span><span class="proj-tag">Speech-to-Text</span><span class="proj-tag">Python</span>
+        <span class="proj-tag">Python</span><span class="proj-tag">LLMs</span><span class="proj-tag">RAG</span><span class="proj-tag">Computer Vision</span><span class="proj-tag">NLP</span><span class="proj-tag">PyTorch</span><span class="proj-tag">FastAPI</span>
       </div>
-      <p>Multimodal presentation coaching application combining speech-to-text transcription, retrieval-augmented generation (RAG), and LLM evaluation to deliver structured feedback.</p>
+      <p>Built an offline RAG pipeline with FAISS (HNSW index, M=16) and BGE-large-en embeddings (256-token chunk size, 32 overlap) across 1,000 transcripts, plus a dual-threaded OpenCV pose tracking loop (separate capture and inference threads) and a PyTorch/NumPy post-session analytics engine.</p>
       <div class="project-stats">
-        <div class="pstat">ASR + LLM <span>multimodal pipeline</span></div>
-        <div class="pstat">RAG <span>context grounding</span></div>
-        <div class="pstat">Actionable <span>delivery insights</span></div>
-      </div>
-    </div>
-    <div class="project-card">
-      <h3>Autonomous Workflow & Scheduling Engines</h3>
-      <div class="proj-tags">
-        <span class="proj-tag">AI Agents</span><span class="proj-tag">FastAPI</span><span class="proj-tag">Local RAG</span><span class="proj-tag">Automation</span>
-      </div>
-      <p>End-to-end collections workflow engine and job-shop production scheduling system built during 72-hour AI hackathons using FastAPI services, agentic rules, and local RAG retrieval.</p>
-      <div class="project-stats">
-        <div class="pstat">72-hr <span>hackathon builds</span></div>
-        <div class="pstat">Local RAG <span>knowledge lookup</span></div>
-        <div class="pstat">Automated <span>state & scheduling</span></div>
-      </div>
-    </div>
-    <div class="project-card">
-      <h3>Credit Default Risk Service & Anomaly Detection API</h3>
-      <div class="proj-tags">
-        <span class="proj-tag">XGBoost</span><span class="proj-tag">LightGBM</span><span class="proj-tag">SHAP</span><span class="proj-tag">MLflow</span><span class="proj-tag">Docker</span><span class="proj-tag">FastAPI</span>
-      </div>
-      <p>Containerized credit default prediction service with SHAP explainability and MLflow experiment tracking alongside a high-throughput async FastAPI time-series anomaly detection service.</p>
-      <div class="project-stats">
-        <div class="pstat">SHAP + MLflow <span>traceable ML</span></div>
-        <div class="pstat">Dockerized <span>API deployment</span></div>
-        <div class="pstat">5,000+ <span>req/sec async throughput</span></div>
+        <div class="pstat">0.82 <span>hit rate@3 (150 queries)</span></div>
+        <div class="pstat">30 FPS <span>target</span></div>
+        <div class="pstat">&lt;22ms <span>per-frame latency</span></div>
       </div>
     </div>
   </div>
@@ -603,14 +564,12 @@
       <div><span class="nf-key">pavaneshwar</span><span class="nf-val">@kali</span></div>
       <div>──────────────────────</div>
       <div><span class="nf-key">OS: </span><span class="nf-val">Kali GNU/Linux Rolling x86_64</span></div>
-      <div><span class="nf-key">Host: </span><span class="nf-val">CSE 2026 Portfolio</span></div>
-      <div><span class="nf-key">Kernel: </span><span class="nf-val">6.6.9-amd64</span></div>
-      <div><span class="nf-key">Shell: </span><span class="nf-val">zsh 5.9</span></div>
-      <div><span class="nf-key">DE: </span><span class="nf-val">XFCE 4.18</span></div>
+      <div><span class="nf-key">Host: </span><span class="nf-val">B.E. CSE (2022–2026)</span></div>
+      <div><span class="nf-key">Location: </span><span class="nf-val">Bengaluru, India</span></div>
       <div><span class="nf-key">CGPA: </span><span class="nf-val" style="color:var(--kali-green)">7.88 / 10.0</span></div>
-      <div><span class="nf-key">Role: </span><span class="nf-val">AI/ML & Software Engineer</span></div>
-      <div><span class="nf-key">Backlogs: </span><span class="nf-val" style="color:var(--kali-green)">0 (clean)</span></div>
-      <div><span class="nf-key">Contact: </span><span class="nf-val">pavaneswar224@gmail.com</span></div>
+      <div><span class="nf-key">Focus: </span><span class="nf-val">LLM Inference, RAG, FastAPI</span></div>
+      <div><span class="nf-key">Phone: </span><span class="nf-val">+91 6305240281</span></div>
+      <div><span class="nf-key">Email: </span><span class="nf-val">pavaneshwarbommisetty@gmail.com</span></div>
       <div class="nf-colors">
         <div class="nf-color" style="background:#000"></div>
         <div class="nf-color" style="background:#cc0000"></div>
@@ -629,7 +588,7 @@
   <div class="titlebar" id="th-certs">
     <div class="titlebar-title">
       <svg viewBox="0 0 24 24" fill="#f1c40f" width="13" height="13"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-      Certifications & Awards
+      Achievements &amp; Certifications
     </div>
     <div class="win-controls">
       <div class="wc min" onclick="minimizeWindow('win-certs')"></div>
@@ -638,21 +597,20 @@
   </div>
   <div id="certs-body">
     <div class="cert-item">
-      <div class="cert-icon" style="background:rgba(54,123,240,0.15)">💻</div>
+      <div class="cert-icon" style="background:rgba(0,255,65,0.15)">🏅</div>
       <div class="cert-info">
-        <h4>Software Engineering Virtual Simulation</h4>
-        <p>Practical engineering & debugging modules</p>
+        <h4>Kharagpur Data Science Hackathon 2025 (IIT Kharagpur)</h4>
+        <p>Top 5% out of 9,000+ national participants with an XGBoost + ARIMA ensemble for real-time anomaly detection</p>
         <div>
-            <span class="cert-badge" style="background:rgba(54,123,240,0.15);color:var(--kali-blue);">Engineering</span>
-            <button class="cert-btn" onclick="viewDocument('resources/swe_cert.pdf', 'Document Viewer — SWE_Cert.pdf')">View Certificate</button>
+            <span class="cert-badge" style="background:rgba(0,255,65,0.15);color:var(--kali-green);">Top 5% / 9,000+</span>
         </div>
       </div>
     </div>
     <div class="cert-item">
       <div class="cert-icon" style="background:rgba(241,196,15,0.15)">🗄️</div>
       <div class="cert-info">
-        <h4>Oracle SQL Certified Specialist</h4>
-        <p>Relational queries, schemas & database fundamentals</p>
+        <h4>Oracle Database SQL Certified Specialist</h4>
+        <p>Database &amp; SQL certification</p>
         <div>
             <span class="cert-badge" style="background:rgba(241,196,15,0.15);color:var(--kali-yellow);">Database</span>
             <button class="cert-btn" onclick="viewDocument('resources/oracle_cert.pdf', 'Document Viewer — Oracle_Cert.pdf')">View Certificate</button>
@@ -660,23 +618,24 @@
       </div>
     </div>
     <div class="cert-item">
-      <div class="cert-icon" style="background:rgba(255,32,82,0.15)">🛡️</div>
+      <div class="cert-icon" style="background:rgba(54,123,240,0.15)">💻</div>
       <div class="cert-info">
-        <h4>Ethical Hacking</h4>
-        <p>NPTEL — Certified Security Course</p>
+        <h4>Software Engineering Simulation</h4>
+        <p>JPMorgan Chase &amp; Co.</p>
         <div>
-            <span class="cert-badge" style="background:rgba(255,32,82,0.15);color:var(--kali-red);">CyberSec</span>
-            <button class="cert-btn" onclick="viewDocument('resources/nptel_cert.pdf', 'Document Viewer — NPTEL_Cert.pdf')">View Certificate</button>
+            <span class="cert-badge" style="background:rgba(54,123,240,0.15);color:var(--kali-blue);">Engineering</span>
+            <button class="cert-btn" onclick="viewDocument('resources/jpmorgan_cert.pdf', 'Document Viewer — JPMorgan_Cert.pdf')">View Certificate</button>
         </div>
       </div>
     </div>
     <div class="cert-item">
-      <div class="cert-icon" style="background:rgba(0,255,65,0.15)">🏆</div>
+      <div class="cert-icon" style="background:rgba(255,32,82,0.15)">🛡️</div>
       <div class="cert-info">
-        <h4>Best Student Award 2026</h4>
-        <p>Academic & technical recognition</p>
+        <h4>Ethical Hacking</h4>
+        <p>NPTEL</p>
         <div>
-            <span class="cert-badge" style="background:rgba(0,255,65,0.15);color:var(--kali-green);">Award</span>
+            <span class="cert-badge" style="background:rgba(255,32,82,0.15);color:var(--kali-red);">Security</span>
+            <button class="cert-btn" onclick="viewDocument('resources/nptel_cert.pdf', 'Document Viewer — NPTEL_Cert.pdf')">View Certificate</button>
         </div>
       </div>
     </div>
@@ -710,7 +669,7 @@
       <div style="font-size:11px;color:var(--text-dim);line-height:2;">
         <div>User: <span style="color:var(--kali-green)">root</span></div>
         <div>Hostname: <span style="color:var(--kali-cyan)">pavaneshwar-kali</span></div>
-        <div>Version: <span style="color:var(--text-light)">Portfolio v3.0</span></div>
+        <div>Version: <span style="color:var(--text-light)">Portfolio v3.1</span></div>
       </div>
     </div>
   </div>
@@ -727,8 +686,8 @@
     </div>
   </div>
   <div id="mail-body-wrap">
-    <div class="mail-row"><label>To:</label><input type="text" value="pavaneswar224@gmail.com" readonly></div>
-    <div class="mail-row"><label>Subject:</label><input type="text" id="mail-subject" placeholder="Let's build something!"></div>
+    <div class="mail-row"><label>To:</label><input type="text" value="pavaneshwarbommisetty@gmail.com" readonly></div>
+    <div class="mail-row"><label>Subject:</label><input type="text" id="mail-subject" placeholder="Let's connect"></div>
     <textarea id="mail-msg" placeholder="Type your message..."></textarea>
     <button id="mail-send" onclick="sendMail()">&#9654; Send Transmission</button>
   </div>
@@ -762,7 +721,7 @@ const bootLogs = [
   "[  0.290] Starting network manager...",
   "[  0.355] Loading user profile: pavaneshwar",
   "[  0.421] Starting XFCE4 session...",
-  "[  0.499] Loading AI/ML & backend modules...",
+  "[  0.499] Loading LLM inference, RAG & FastAPI modules...",
   "[  0.580] Initializing terminal emulator...",
   "[  0.650] Boot complete. Welcome to Kali Linux!"
 ];
@@ -920,10 +879,10 @@ function addTermLine(html) {
 }
 
 function printBootMsg() {
-  addTermLine(`<div class="t-output" style="color:#367bf0;">╔══════════════════════════════════════════════╗</div>`);
-  addTermLine(`<div class="t-output" style="color:#367bf0;">║  Bommisetty Pavaneshwar &mdash; CSE '26        ║</div>`);
-  addTermLine(`<div class="t-output" style="color:#367bf0;">║  AI/ML Engineer | LLM, RAG &amp; Agentic AI    ║</div>`);
-  addTermLine(`<div class="t-output" style="color:#367bf0;">╚══════════════════════════════════════════════╝</div>`);
+  addTermLine(`<div class="t-output" style="color:#367bf0;">╔══════════════════════════════════════════════════╗</div>`);
+  addTermLine(`<div class="t-output" style="color:#367bf0;">║  Pavaneshwar Bommisetty &mdash; CSE '26            ║</div>`);
+  addTermLine(`<div class="t-output" style="color:#367bf0;">║  Open-LLM Inference | RAG &amp; FAISS | FastAPI      ║</div>`);
+  addTermLine(`<div class="t-output" style="color:#367bf0;">╚══════════════════════════════════════════════════╝</div>`);
   addTermLine(`<div class="t-output">Type <span class="t-success">help</span> for available commands.<br></div>`);
 }
 
@@ -944,60 +903,72 @@ const COMMANDS = {
   help: () => `<div class="t-output"><br>
 <span class="t-success">Available Commands:</span><br>
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br>
-<span class="t-at">whoami</span>        — Display profile &amp; focus areas<br>
-<span class="t-at">skills</span>        — List AI/ML, LLM, RAG &amp; backend stack<br>
-<span class="t-at">projects</span>      — Show current AI &amp; ML projects<br>
-<span class="t-at">experience</span>    — Research &amp; engineering background<br>
-<span class="t-at">education</span>     — Academic background<br>
-<span class="t-at">certs</span>         — Certifications &amp; awards<br>
-<span class="t-at">contact</span>       — Contact &amp; social links<br>
-<span class="t-at">neofetch</span>      — System / profile info<br>
-<span class="t-at">ls</span>            — List directory contents<br>
+<span class="t-at">whoami</span>        — Objective &amp; contact summary<br>
+<span class="t-at">skills</span>        — Core, GenAI, Backend/MLOps &amp; Data skills<br>
+<span class="t-at">projects</span>      — Open projects window<br>
+<span class="t-at">experience</span>    — AIML Intern (Oct 2025 – Dec 2025)<br>
+<span class="t-at">education</span>     — B.E. CSE details<br>
+<span class="t-at">certs</span>         — Hackathon &amp; certifications<br>
+<span class="t-at">contact</span>       — Email, phone &amp; links<br>
+<span class="t-at">neofetch</span>      — Profile system summary<br>
+<span class="t-at">ls</span>            — List files<br>
 <span class="t-at">cat resume</span>    — View resume<br>
-<span class="t-at">nmap</span>          — Scan stack capabilities<br>
-<span class="t-at">ping github</span>   — Ping GitHub<br>
-<span class="t-at">uname -a</span>      — System information<br>
-<span class="t-at">ps aux</span>        — Active AI &amp; ML services<br>
-<span class="t-at">ifconfig</span>      — Network information<br>
+<span class="t-at">nmap</span>          — Stack overview<br>
+<span class="t-at">ping github</span>   — Check GitHub reachability<br>
+<span class="t-at">uname -a</span>      — System info<br>
+<span class="t-at">ps aux</span>        — Project pipelines<br>
+<span class="t-at">ifconfig</span>      — Network info<br>
 <span class="t-at">matrix</span>        — Toggle matrix rain<br>
 <span class="t-at">clear</span>         — Clear terminal<br>
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━<br><br></div>`,
   whoami: () => `<div class="t-output"><br>
-<span class="t-success">▸ Name:</span>       Bommisetty Pavaneshwar<br>
-<span class="t-success">▸ Role:</span>       AI/ML &amp; Software Engineer<br>
-<span class="t-success">▸ Location:</span>   Bengaluru, IN<br>
-<span class="t-success">▸ Class:</span>      CSE 2026 | CGPA 7.88<br>
-<span class="t-success">▸ Focus:</span>      LLMs, RAG Pipelines, AI Agents, FastAPI &amp; ML<br>
-<span class="t-success">▸ Email:</span>      pavaneswar224@gmail.com<br>
-<span class="t-success">▸ Status:</span>     <span style="color:var(--kali-green);animation:blink 1s step-end infinite">● AVAILABLE FOR OPPORTUNITIES</span><br><br></div>`,
+<span class="t-success">▸ Name:</span>       Pavaneshwar Bommisetty<br>
+<span class="t-success">▸ Location:</span>   Bengaluru, India<br>
+<span class="t-success">▸ Degree:</span>     B.E. Computer Science &amp; Engineering (2022–2026)<br>
+<span class="t-success">▸ CGPA:</span>       7.88 / 10.0<br>
+<span class="t-success">▸ Objective:</span>  Building low-latency open-LLM inference systems,<br>
+              vector retrieval pipelines, and high-throughput FastAPI<br>
+              backends; experienced in VRAM budgeting, 4-bit quantization<br>
+              trade-offs, and backend memory profiling.<br>
+<span class="t-success">▸ Email:</span>      pavaneshwarbommisetty@gmail.com<br>
+<span class="t-success">▸ Phone:</span>      +91 6305240281<br><br></div>`,
   skills: () => `<div class="t-output"><br>
-<span class="t-success">── LLM, RAG &amp; Agentic AI ──</span><br>
-OpenAI APIs  Claude APIs  Gemini APIs  Quantized LLMs (llama.cpp)<br>
-RAG Pipelines  AI Agents &amp; Automation  Speech-to-Text<br><br>
-<span class="t-success">── Machine Learning &amp; Data ──</span><br>
-XGBoost  LightGBM  SHAP  MLflow  Anomaly Detection  ETL Pipelines  SQL<br><br>
-<span class="t-success">── Languages &amp; Backend ──</span><br>
-Python  FastAPI  C++  Java  Docker  GitHub Actions  DSA  System Design<br><br>
-<span style="color:var(--text-dim)">[ Run "open skills" to see visual Skills window ]</span><br><br></div>`,
-  projects: () => { openWindow('win-projects'); return `<div class="t-output"><br><span class="t-success">Opening Projects window...</span><br>4 AI/ML &amp; backend projects indexed.<br><br></div>`; },
+<span class="t-success">── Languages &amp; Core ──</span><br>
+Python, C++, SQL, PySpark, Git, Multi-threading, Linux<br><br>
+<span class="t-success">── Deep Learning &amp; GenAI ──</span><br>
+PyTorch, Hugging Face (Transformers, PEFT, LoRA), llama.cpp, GGUF Quantization, RAG, FAISS<br><br>
+<span class="t-success">── Backend &amp; MLOps ──</span><br>
+FastAPI, WebSockets, REST APIs, Docker, Py-Spy, Locust, MLflow<br><br>
+<span class="t-success">── Data &amp; CV ──</span><br>
+NumPy, Pandas, Scikit-Learn, OpenCV, Feature Engineering<br><br>
+<span style="color:var(--text-dim)">[ Run "open skills" for visual Skills window ]</span><br><br></div>`,
+  projects: () => { openWindow('win-projects'); return `<div class="t-output"><br><span class="t-success">Opening Projects window...</span><br>Interview Copilot &amp; Presentation AI loaded.<br><br></div>`; },
   experience: () => `<div class="t-output"><br>
-<span class="t-success">═══ EXPERIENCE HIGHLIGHTS ═══</span><br><br>
-<span class="t-at">AIML &amp; Software Research Intern</span><br>
-▸ Built data processing &amp; anomaly detection pipelines<br>
-▸ Integrated ML models and telemetry into backend services<br>
-▸ Shipped rapid prototypes and workflow engines in 72-hour AI hackathons<br><br></div>`,
+<span class="t-success">═══ INTERNSHIP ═══</span><br><br>
+<span class="t-at">AIML Intern — Edufyi, Bangalore</span><br>
+<span class="t-prompt">Oct 2025 – Dec 2025</span><br><br>
+▸ Cut PySpark batch log aggregation across 15GB daily log files (1.2M events)<br>
+  from <span class="t-success">45 to 27 minutes</span> via key re-partitioning &amp; memory-persisted lookups.<br><br>
+▸ Fine-tuned RoBERTa-base on 25,000 intent logs (4:1 imbalance) with Focal Loss<br>
+  (gamma 2.0): weighted F1 <span class="t-success">0.74 → 0.89</span>, macro-F1 <span class="t-success">0.61 → 0.82</span> (5,000 held-out).<br><br>
+▸ Traced a FastAPI memory leak via Py-Spy to unclosed DB connections; tuned pool<br>
+  &amp; request-queue backpressure, cutting peak failure rate from <span class="t-success">8.5% to 0.7%</span><br>
+  at 50 concurrent users (Locust).<br><br></div>`,
   education: () => `<div class="t-output"><br>
 <span class="t-success">═══ EDUCATION ═══</span><br><br>
 <span class="t-at">B.E. Computer Science &amp; Engineering</span><br>
-<span class="t-dir">Class of 2026</span><br><br>
+<span class="t-dir">Saveetha School of Engineering, Chennai | 2022 – 2026</span><br>
 ▸ CGPA: <span class="t-success">7.88 / 10.0</span><br>
-▸ Backlogs: <span class="t-success">0 (Clean Record)</span><br><br></div>`,
-  certs: () => { openWindow('win-certs'); return `<div class="t-output"><br><span class="t-success">Certifications loaded:</span><br>▸ Software Engineering Virtual Simulation<br>▸ Oracle SQL Certified Specialist<br>▸ Ethical Hacking — NPTEL<br>▸ Best Student Award 2026<br><br></div>`; },
+▸ Coursework: Data Structures &amp; Algorithms, Systems Programming,<br>
+  DBMS, OS, Computer Networks<br><br></div>`,
+  certs: () => { openWindow('win-certs'); return `<div class="t-output"><br><span class="t-success">Achievements &amp; Certifications:</span><br>▸ Kharagpur Data Science Hackathon 2025 (IIT Kharagpur) — Top 5% of 9,000+ (XGBoost + ARIMA)<br>▸ Oracle Database SQL Certified Specialist<br>▸ Software Engineering Simulation (JPMorgan Chase &amp; Co.)<br>▸ Ethical Hacking (NPTEL)<br><br></div>`; },
   contact: () => `<div class="t-output"><br>
 <span class="t-success">═══ CONTACT ═══</span><br><br>
-<span class="t-at">Email:</span>    pavaneswar224@gmail.com<br>
-<span class="t-at">GitHub:</span>   github.com/Pavaneswar630<br><br>
-<span style="color:var(--text-dim)">[ Run "mail" or open the Mail app to send a message ]</span><br><br></div>`,
+<span class="t-at">Location:</span>  Bengaluru, India<br>
+<span class="t-at">Phone:</span>     +91 6305240281<br>
+<span class="t-at">Email:</span>     pavaneshwarbommisetty@gmail.com<br>
+<span class="t-at">LinkedIn:</span>  linkedin.com/in/pavaneshwar-bommisetty<br>
+<span class="t-at">Portfolio:</span> pavaneswar630.github.io/Portfolio/<br><br></div>`,
   neofetch: () => { openWindow('win-neofetch'); return `<div class="t-output"><span class="t-success">Launching neofetch...</span><br></div>`; },
   'open skills': () => { openWindow('win-skills'); return `<div class="t-output"><span class="t-success">Opening Skills window...</span><br></div>`; },
   ls: () => `<div class="t-output"><br>
@@ -1008,27 +979,26 @@ Python  FastAPI  C++  Java  Docker  GitHub Actions  DSA  System Design<br><br>
 Starting Nmap 7.94 (<span class="t-at">nmap.org</span>)<br>
 Scanning pavaneshwar.local (127.0.0.1)<br><br>
 PORT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STATE&nbsp;&nbsp;SERVICE<br>
-<span class="t-success">8000/tcp&nbsp;open&nbsp;&nbsp;&nbsp;FastAPI-Backend</span><br>
-<span class="t-success">8080/tcp&nbsp;open&nbsp;&nbsp;&nbsp;LLM-Agents-RAG</span><br>
-<span class="t-success">9000/tcp&nbsp;open&nbsp;&nbsp;&nbsp;XGBoost-LightGBM-SHAP</span><br>
-<span class="t-success">9100/tcp&nbsp;open&nbsp;&nbsp;&nbsp;llama.cpp-Runtime</span><br>
-<span class="t-success">9200/tcp&nbsp;open&nbsp;&nbsp;&nbsp;Docker-MLflow</span><br><br>
-5 core stacks active, 0 filtered. Done in 0.11s.<br><br></div>`,
+<span class="t-success">7860/tcp&nbsp;open&nbsp;&nbsp;&nbsp;llama.cpp-GGUF</span><br>
+<span class="t-success">8000/tcp&nbsp;open&nbsp;&nbsp;&nbsp;FastAPI-WebSockets</span><br>
+<span class="t-success">8001/tcp&nbsp;open&nbsp;&nbsp;&nbsp;FAISS-HNSW-RAG</span><br>
+<span class="t-success">8002/tcp&nbsp;open&nbsp;&nbsp;&nbsp;OpenCV-Pose-CV</span><br>
+<span class="t-success">9090/tcp&nbsp;open&nbsp;&nbsp;&nbsp;PySpark-MLflow</span><br><br>
+5 core stacks indexed, 0 filtered. Done in 0.10s.<br><br></div>`,
   'ping github': () => `<div class="t-output"><br>
 PING github.com (140.82.112.4) 56 bytes<br>
-64 bytes from github.com: icmp_seq=1 ttl=55 time=8.2ms<br>
-64 bytes from github.com: icmp_seq=2 ttl=55 time=7.9ms<br>
-64 bytes from github.com: icmp_seq=3 ttl=55 time=8.1ms<br><br>
+64 bytes from github.com: icmp_seq=1 ttl=55 time=8.1ms<br>
+64 bytes from github.com: icmp_seq=2 ttl=55 time=7.8ms<br>
+64 bytes from github.com: icmp_seq=3 ttl=55 time=8.0ms<br><br>
 --- github.com ping statistics ---<br>
 3 packets transmitted, 3 received, <span class="t-success">0% packet loss</span><br><br></div>`,
   'uname -a': () => `<div class="t-output">Linux pavaneshwar-kali 6.6.9-amd64 #1 SMP PREEMPT Kali 6.6.9-1kali1 x86_64 GNU/Linux<br><br></div>`,
   'ps aux': () => `<div class="t-output"><br>
 USER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PID&nbsp;&nbsp;%CPU&nbsp;%MEM&nbsp;COMMAND<br>
-root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1001&nbsp;&nbsp;3.2&nbsp;&nbsp;5.4&nbsp;&nbsp;<span class="t-success">interview-copilot-api</span><br>
-root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1002&nbsp;&nbsp;4.1&nbsp;&nbsp;6.2&nbsp;&nbsp;<span class="t-success">presentation-ai-rag</span><br>
-root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1003&nbsp;&nbsp;1.8&nbsp;&nbsp;3.1&nbsp;&nbsp;<span class="t-success">workflow-agent-engine</span><br>
-root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1004&nbsp;&nbsp;2.5&nbsp;&nbsp;4.0&nbsp;&nbsp;<span class="t-success">credit-risk-mlflow</span><br>
-root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1005&nbsp;&nbsp;1.1&nbsp;&nbsp;2.2&nbsp;&nbsp;<span class="t-success">docker-daemon</span><br><br></div>`,
+root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1001&nbsp;&nbsp;3.8&nbsp;&nbsp;5.4&nbsp;&nbsp;<span class="t-success">interview-copilot-worker</span><br>
+root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1002&nbsp;&nbsp;4.4&nbsp;&nbsp;6.1&nbsp;&nbsp;<span class="t-success">presentation-ai-rag-cv</span><br>
+root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1003&nbsp;&nbsp;2.1&nbsp;&nbsp;3.7&nbsp;&nbsp;<span class="t-success">pyspark-log-aggregator</span><br>
+root&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1004&nbsp;&nbsp;1.9&nbsp;&nbsp;3.2&nbsp;&nbsp;<span class="t-success">roberta-intent-classifier</span><br><br></div>`,
   ifconfig: () => `<div class="t-output"><br>
 <span class="t-success">eth0:</span> flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inet <span class="t-at">192.168.1.42</span>&nbsp;&nbsp;netmask 255.255.255.0<br>
@@ -1135,7 +1105,7 @@ window.addEventListener('resize', () => { if(matrixOn) resizeMatrix(); });
 function sendMail() {
   const subject = encodeURIComponent(document.getElementById('mail-subject').value||'Portfolio Connection');
   const body = encodeURIComponent(document.getElementById('mail-msg').value);
-  window.location.href = `mailto:pavaneswar224@gmail.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:pavaneshwarbommisetty@gmail.com?subject=${subject}&body=${body}`;
   const btn = document.getElementById('mail-send');
   btn.textContent = '✓ Transmission Sent!';
   btn.style.background = 'var(--kali-green)';
